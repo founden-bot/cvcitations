@@ -1,0 +1,83 @@
+% The documentation of the cvcitations package. LPPL 1.3c or later.
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{booktabs}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage[orcid=0000-0003-2925-5413,list=all,file=cvcitations-example.tex,fetch=never]{cvcitations}
+\newcommand\cs[1]{\texttt{\textbackslash#1}}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
+\title{The \textsf{cvcitations} package\\[4pt]\large Citation count and h-index in a CV, by ORCID iD}
+\author{Frontier\\\url{https://github.com/founden-bot/cvcitations}}
+\date{Version 1.0, 25 December 2026}
+\begin{document}
+\maketitle
+
+\section{In short}
+\begin{verbatim}
+\usepackage{hyperref}
+\usepackage[orcid=0000-0003-2925-5413]{cvcitations}
+...
+Cited \cvcitations{} times, h-index \cvhindex{} (OpenAlex, \cvcitationsdate{}).
+\end{verbatim}
+prints, for the public record of the physicist Donna Strickland:
+\begin{quote}
+Cited \cvcitations{} times, h-index \cvhindex{} (OpenAlex, \cvcitationsdate{}).
+\end{quote}
+The figures are counted from OpenAlex,\footnote{\url{https://openalex.org}} an open catalogue of scholarly work, for every field, and counted again every week. No Google Scholar script, no API key and no account is needed.
+
+\section{Getting the figures}
+\textbf{With TeX Live or MiKTeX}, compile once with \texttt{-shell-escape}. The package fetches one small file, \texttt{cvcitations-<your iD>.tex}, and keeps it beside your CV. From then on the CV compiles anywhere, offline too. With \texttt{-shell-escape} the file is fetched again once it is \texttt{maxage} days old. If the fetch fails, the last figures stay. It uses \texttt{curl}, which is part of macOS, most Linux systems and Windows~10 and later.
+
+\textbf{On Overleaf} a document cannot fetch anything, so give it the file: \emph{New File}, \emph{From External URL}, with the address
+\begin{verbatim}
+https://frontierresearch.co/api/figure/<your iD>.tex
+\end{verbatim}
+and the name \texttt{citations.tex}. Then load the package with \texttt{file=citations.tex}. Before you send your CV, open that file and press \emph{Refresh}. The file defines the commands by itself, so \verb|\input{citations}| in the preamble does the same without the package.
+
+\textbf{By hand}, save the same address as \texttt{cvcitations-<your iD>.tex} beside the CV.
+
+An iD nobody asked for before is counted within a minute or two. Until the figures are there, \textbf{??} stands in the text and a warning in the log says what to do.
+
+\section{Commands}
+\begin{tabular}{@{}lp{0.5\linewidth}l@{}}
+\toprule
+Command & Prints & Example\\
+\midrule
+\cs{cvcitations} & Citations of the papers counted & \cvcitations\\
+\cs{cvhindex} & h-index & \cvhindex\\
+\cs{cvitenindex} & i10-index & \cvitenindex\\
+\cs{cvpapers} & Papers counted & \cvpapers\\
+\cs{cvindependentcitations} & Citing papers by people who never wrote one of the papers with the researcher & \cvindependentcitations\\
+\cs{cvcitingcountries} & Countries those papers come from & \cvcitingcountries\\
+\cs{cvcitationyear} & The year in review: the running one from October on, else the last one & \cvcitationyear\\
+\cs{cvcitationsinyear} & Citations received in that year & \cvcitationsinyear\\
+\cs{cvcitationsdate} & The day of the count & \cvcitationsdate\\
+\bottomrule
+\end{tabular}
+
+\cs{cvcitationline} prints the whole line, linked where \textsf{hyperref} is loaded to the page that says how each figure was counted, so whoever reads the CV can check it: \cvcitationline. The address of that page is \cs{cvcitationspage}.
+
+A figure that was not counted prints as n/a.
+
+\section{Options}
+\begin{tabular}{@{}lp{0.78\linewidth}@{}}
+\toprule
+\texttt{orcid} & The ORCID iD, or its address at orcid.org.\\
+\texttt{list} & \texttt{orcid} counts the papers on the ORCID record, \texttt{all} every paper OpenAlex lists for the person. Without the option it is the ORCID record, or all papers where that record is empty.\\
+\texttt{file} & The file the figures are kept in.\\
+\texttt{fetch} & \texttt{auto} fetches when the file is missing or old, \texttt{always} on every run, \texttt{never} not at all. All need \texttt{-shell-escape}.\\
+\texttt{maxage} & The days a file is good for, 7 by default.\\
+\bottomrule
+\end{tabular}
+
+\section{What is counted, and what is sent}
+The number is usually somewhat lower than Google Scholar's, which also counts theses, slides and other documents. If a paper is missing, add it to the ORCID record: the next weekly count follows.
+
+The package asks \texttt{frontierresearch.co} for one file. The request carries the ORCID iD in its address and nothing else about you or your document. Without \texttt{-shell-escape} it asks for nothing. The figures are counted and served free by Frontier, who maintain this package.
+
+For papers in INSPIRE, the \textsf{inspirehep} package by Lawrence Lee gives citation counts paper by paper.
+
+\section{License}
+Copyright 2026 O-mega Enterprise, Inc. (Frontier). This work may be distributed and/or modified under the conditions of the \LaTeX{} Project Public License, version 1.3c or later.
+\end{document}
