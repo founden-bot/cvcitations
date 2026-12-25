@@ -33,6 +33,8 @@ Overleaf does not let a document fetch anything, so give it the file:
 
 Before you send your CV, open `citations.tex` and press **Refresh**.
 
+[Open the working example in Overleaf](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.tex&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.sty&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations-example.tex&snip_name[]=cvcitations.tex&snip_name[]=cvcitations.sty&snip_name[]=cvcitations-example.tex&main_document=cvcitations.tex).
+
 ## Commands
 
 | Command | What it prints |
