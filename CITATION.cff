@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "cvcitations: Citation count and h-index in a LaTeX CV, by ORCID iD"
+message: "If you use this package, you can cite it using these metadata."
+type: software
+authors:
+  - name: "Frontier"
+    website: "https://frontierresearch.co"
+repository-code: "https://github.com/founden-bot/cvcitations"
+url: "https://frontierresearch.co/citation-badge"
+license: LPPL-1.3c
+version: "1.0"
+date-released: "2026-12-25"
+keywords:
+  - latex
+  - academic-cv
+  - citations
+  - h-index
+  - openalex
+  - orcid
+  - overleaf
