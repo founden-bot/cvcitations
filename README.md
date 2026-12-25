@@ -1,5 +1,7 @@
 # cvcitations
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25639259.svg)](https://doi.org/10.5281/zenodo.25639259)
+
 Your citation count and h-index in a LaTeX CV, kept current by your ORCID iD.
 
 ```latex
