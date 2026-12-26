@@ -35,7 +35,7 @@ Overleaf does not let a document fetch anything, so give it the file:
 
 Before you send your CV, open `citations.tex` and press **Refresh**.
 
-[Open the working example in Overleaf](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.tex&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.sty&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations-example.tex&snip_name[]=cvcitations.tex&snip_name[]=cvcitations.sty&snip_name[]=cvcitations-example.tex&main_document=cvcitations.tex).
+[Open the CV example in Overleaf](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.tex&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.sty&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations-example.tex&snip_name[]=cvcitations.tex&snip_name[]=cvcitations.sty&snip_name[]=cvcitations-example.tex&main_document=cvcitations.tex) · [Open the NIH / NSF / ERC Grant Biosketch example in Overleaf](https://www.overleaf.com/docs?snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/grant-biosketch-example.tex&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations.sty&snip_uri[]=https://raw.githubusercontent.com/founden-bot/cvcitations/main/cvcitations-example.tex&snip_name[]=grant-biosketch-example.tex&snip_name[]=cvcitations.sty&snip_name[]=cvcitations-example.tex&main_document=grant-biosketch-example.tex).
 
 ## Commands
 
@@ -49,7 +49,10 @@ Before you send your CV, open `citations.tex` and press **Refresh**.
 | `\cvcitingcountries` | Countries those papers come from |
 | `\cvcitationyear`, `\cvcitationsinyear` | The year in review, and the citations received in it |
 | `\cvcitationsdate` | The day it was counted |
-| `\cvcitationline` | The whole line, linked to the page that says how each figure was counted |
+| `\cvtoppapers` | Papers in the top 10% of their field, type and year |
+| `\cvfwci` | Average field-weighted citation impact (1.00 = world average; `n/a` if under 1.00) |
+| `\cvcitationline` | The whole CV line, linked to the page that says how each figure was counted |
+| `\cvgrantline` | Ready-to-compile NIH / NSF / ERC grant biosketch impact line (citations, independent citing papers, countries, h-index), linked |
 | `\cvcitationspage` | The address of that page |
 
 ## Options
@@ -61,6 +64,15 @@ Before you send your CV, open `citations.tex` and press **Refresh**.
 | `file` | The file the figures are kept in |
 | `fetch` | `auto` (default), `always` or `never` |
 | `maxage` | Days until the file is fetched again, 7 by default |
+
+## Full Grant, Tenure & Visa Citation Dossiers
+
+When an application needs the complete underlying evidence table (every citing paper with self and co-author citations separated, subfield percentiles, and Word `.docx` + CSV exhibits):
+
+- [NSF, NIH & ERC Grant Impact Dossier](https://frontierresearch.co/grant-impact) ($49 once, immediate PDF + Word + CSV)
+- [Tenure & Promotion Citation Dossier](https://frontierresearch.co/tenure-dossier) ($49 once, DORA-compliant toggle)
+- [EB-1A, O-1A & NIW Petition Citation Report](https://frontierresearch.co/eb1a-niw-citations) ($49 once)
+- [Lab, Grant Team & Practice Annual Plans](https://frontierresearch.co/subscriptions) ($590-$1,190/yr, 5 seats, 10 to 30 dossiers, instant Stripe PDF tax invoices)
 
 ## What it counts, and what it sends
 
