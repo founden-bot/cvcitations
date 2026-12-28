@@ -1,19 +1,19 @@
 %%
 %% cvcitations.sty -- citation count and h-index in a CV, by ORCID iD
 %%
-%% Copyright (C) 2026 O-mega Enterprise, Inc. (Frontier, https://frontierresearch.co)
+%% Copyright (C) 2026 Frontier (O-mega Enterprise, Inc.), hello@frontierresearch.co
 %%
 %% This work may be distributed and/or modified under the conditions of the
 %% LaTeX Project Public License, either version 1.3c of this license or (at
 %% your option) any later version. The latest version of this license is in
 %%   https://www.latex-project.org/lppl.txt
 %% This work has the LPPL maintenance status `maintained'.
-%% The Current Maintainer of this work is Frontier.
+%% The Current Maintainer of this work is Frontier (hello@frontierresearch.co).
 %%
 %% https://github.com/founden-bot/cvcitations
 %%
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesPackage{cvcitations}[2026/12/26 v1.1
+\ProvidesPackage{cvcitations}[2026/12/28 v1.2
   Citation count and h-index in a CV, by ORCID iD]
 \RequirePackage{l3keys2e}
 
@@ -123,14 +123,22 @@
 \cs_generate_variant:Nn \__cvcit_age:n { V }
 \cs_generate_variant:Nn \__cvcit_fetch:n { V }
 
-% Every command exists, whether or not the figures are there.
+% Every command exists, whether or not the figures are there, and degrades cleanly in PDF bookmarks.
+\cs_new:Npn \__cvcit_unknown:
+  {
+    \ifdefined\texorpdfstring
+      \texorpdfstring { \textbf { ?? } } { ?? }
+    \else
+      \textbf { ?? }
+    \fi
+  }
 \clist_map_inline:nn
   {
     cvcitations , cvhindex , cvitenindex , cvpapers , cvindependentcitations ,
     cvcitingcountries , cvcitationyear , cvcitationsinyear , cvcitationsdate ,
     cvtoppapers , cvfwci , cvcitationspage , cvcitationline , cvgrantline
   }
-  { \exp_args:Nc \providecommand {#1} { \textbf { ?? } } }
+  { \exp_args:Nc \providecommand {#1} { \__cvcit_unknown: } }
 
 \tl_if_empty:NTF \l__cvcit_orcid_tl
   { \msg_error:nn { cvcitations } { no-id } }

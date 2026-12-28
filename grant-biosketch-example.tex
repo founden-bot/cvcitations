@@ -1,22 +1,24 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
 \usepackage[hidelinks]{hyperref}
 
 % On Overleaf: New File -> From External URL ->
 %   https://frontierresearch.co/api/figure/0000-0003-2925-5413.tex
 % saved as citations.tex (replace the ORCID iD with your own).
-% Press Refresh on citations.tex before submitting your NIH Biosketch,
-% NSF Biographical Sketch, or ERC Track Record.
-\usepackage[orcid=0000-0003-2925-5413, file=cvcitations-example.tex, fetch=never]{cvcitations}
+% Press Refresh on citations.tex before submitting your biosketch.
+\usepackage[orcid=0000-0003-2925-5413, list=all, file=cvcitations-example.tex, fetch=never]{cvcitations}
+
+\setlength\parindent{0pt}
+\setlength\parskip{6pt}
 
 \begin{document}
 
-\section*{Contributions to Science \& Verified Citation Impact}
+\section*{Contributions to Science and Citation Impact}
 
-\textbf{Automated impact summary:} \cvgrantline{}.
+\textbf{Summary:} \cvgrantline{}.
 
-\medskip
-\noindent
 Across \cvpapers{} indexed peer-reviewed works, this record has accumulated
 \cvcitations{} citations (\cvindependentcitations{} citing papers by independent
 authors across \cvcitingcountries{} countries), an h-index of \cvhindex{},
@@ -24,11 +26,6 @@ authors across \cvcitingcountries{} countries), an h-index of \cvhindex{},
 field-weighted citation impact (FWCI) of \cvfwci{} (OpenAlex,
 \cvcitationsdate{}).
 
-\medskip
-\noindent
-\small Verification record: \url{\cvcitationspage}.
-For a complete committee- or funder-ready citation dossier (PDF, Word table,
-and CSV with co-author-excluded counts and subfield percentiles), see
-\href{https://frontierresearch.co/grant-impact}{frontierresearch.co/grant-impact}.
+{\small Verification record: \url{\cvcitationspage}.}
 
 \end{document}

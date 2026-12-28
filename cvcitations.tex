@@ -1,15 +1,18 @@
-% The documentation of the cvcitations package. LPPL 1.3c or later.
+% Documentation of the cvcitations package. LPPL 1.3c or later.
 \documentclass[11pt]{article}
-\usepackage[margin=28mm]{geometry}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
 \usepackage{booktabs}
-\usepackage[colorlinks,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage{xcolor}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
 \usepackage[orcid=0000-0003-2925-5413,list=all,file=cvcitations-example.tex,fetch=never]{cvcitations}
 \newcommand\cs[1]{\texttt{\textbackslash#1}}
 \setlength\parindent{0pt}
-\setlength\parskip{6pt}
+\setlength\parskip{6pt plus 2pt}
 \title{The \textsf{cvcitations} package\\[4pt]\large Citation count and h-index in a CV, by ORCID iD}
-\author{Frontier\\\url{https://github.com/founden-bot/cvcitations}}
-\date{Version 1.0, 25 December 2026}
+\author{Frontier\\\href{mailto:hello@frontierresearch.co}{hello@frontierresearch.co}}
+\date{Version 1.2, 2026-12-28}
 \begin{document}
 \maketitle
 
@@ -24,7 +27,7 @@ prints, for the public record of the physicist Donna Strickland:
 \begin{quote}
 Cited \cvcitations{} times, h-index \cvhindex{} (OpenAlex, \cvcitationsdate{}).
 \end{quote}
-The figures are counted from OpenAlex,\footnote{\url{https://openalex.org}} an open catalogue of scholarly work, for every field, and counted again every week. No Google Scholar script, no API key and no account is needed.
+The figures are counted from OpenAlex,\footnote{\url{https://openalex.org}} an open catalogue of scholarly work covering every field, and recounted every week. No Google Scholar script, no API key and no account is needed.
 
 \section{Getting the figures}
 \textbf{With TeX Live or MiKTeX}, compile once with \texttt{-shell-escape}. The package fetches one small file, \texttt{cvcitations-<your iD>.tex}, and keeps it beside your CV. From then on the CV compiles anywhere, offline too. With \texttt{-shell-escape} the file is fetched again once it is \texttt{maxage} days old. If the fetch fails, the last figures stay. It uses \texttt{curl}, which is part of macOS, most Linux systems and Windows~10 and later.
@@ -40,7 +43,7 @@ and the name \texttt{citations.tex}. Then load the package with \texttt{file=cit
 An iD nobody asked for before is counted within a minute or two. Until the figures are there, \textbf{??} stands in the text and a warning in the log says what to do.
 
 \section{Commands}
-\begin{tabular}{@{}lp{0.5\linewidth}l@{}}
+\begin{tabular}{@{}lp{0.52\linewidth}l@{}}
 \toprule
 Command & Prints & Example\\
 \midrule
@@ -50,15 +53,19 @@ Command & Prints & Example\\
 \cs{cvpapers} & Papers counted & \cvpapers\\
 \cs{cvindependentcitations} & Citing papers by people who never wrote one of the papers with the researcher & \cvindependentcitations\\
 \cs{cvcitingcountries} & Countries those papers come from & \cvcitingcountries\\
+\cs{cvtoppapers} & Papers in the top 10\% of their field, type and year & \cvtoppapers\\
+\cs{cvfwci} & Average field-weighted citation impact (1.00 is world average; \texttt{n/a} below 1.00) & \cvfwci\\
 \cs{cvcitationyear} & The year in review: the running one from October on, else the last one & \cvcitationyear\\
 \cs{cvcitationsinyear} & Citations received in that year & \cvcitationsinyear\\
 \cs{cvcitationsdate} & The day of the count & \cvcitationsdate\\
 \bottomrule
 \end{tabular}
 
-\cs{cvcitationline} prints the whole line, linked where \textsf{hyperref} is loaded to the page that says how each figure was counted, so whoever reads the CV can check it: \cvcitationline. The address of that page is \cs{cvcitationspage}.
+\cs{cvcitationline} prints the whole CV line, linked where \textsf{hyperref} is loaded to the page that says how each figure was counted, so whoever reads the CV can check it: \cvcitationline.
 
-A figure that was not counted prints as n/a.
+\cs{cvgrantline} prints a longer line suited to a grant biosketch (citations, independent citing papers, countries and h-index), linked to the same verification page: \cvgrantline.
+
+The address of that page is \cs{cvcitationspage}. Every command also expands cleanly in \textsf{hyperref} PDF bookmarks when placed in a section heading. A figure that was not counted prints as \texttt{n/a}.
 
 \section{Options}
 \begin{tabular}{@{}lp{0.78\linewidth}@{}}
@@ -78,6 +85,6 @@ The package asks \texttt{frontierresearch.co} for one file. The request carries 
 
 For papers in INSPIRE, the \textsf{inspirehep} package by Lawrence Lee gives citation counts paper by paper.
 
-\section{License}
-Copyright 2026 O-mega Enterprise, Inc. (Frontier). This work may be distributed and/or modified under the conditions of the \LaTeX{} Project Public License, version 1.3c or later.
+\section{Licence}
+Copyright 2026 Frontier, \href{mailto:hello@frontierresearch.co}{hello@frontierresearch.co}. This work may be distributed and/or modified under the conditions of the \LaTeX{} Project Public License, version 1.3c or later (\url{https://www.latex-project.org/lppl.txt}). It has the status ``maintained'', and the current maintainer is Frontier. Written with an AI coding assistant.
 \end{document}

@@ -1,16 +1,16 @@
-cff-doi: "10.5281/zenodo.25639259"
-version: 1.2.0
+cff-version: 1.2.0
 title: "cvcitations: Citation count and h-index in a LaTeX CV, by ORCID iD"
 message: "If you use this package, you can cite it using these metadata."
 type: software
+doi: "10.5281/zenodo.25639259"
 authors:
   - name: "Frontier"
     website: "https://frontierresearch.co"
 repository-code: "https://github.com/founden-bot/cvcitations"
 url: "https://frontierresearch.co/citation-badge"
 license: LPPL-1.3c
-version: "1.0"
-date-released: "2026-12-25"
+version: "1.2"
+date-released: "2026-12-28"
 keywords:
   - latex
   - academic-cv
