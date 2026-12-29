@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/founden-bot/cvcitations"
 url: "https://frontierresearch.co/citation-badge"
 license: LPPL-1.3c
-version: "1.2"
-date-released: "2026-12-28"
+version: "1.3"
+date-released: "2026-12-29"
 keywords:
   - latex
   - academic-cv
