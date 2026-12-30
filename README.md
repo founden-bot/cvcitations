@@ -2,6 +2,8 @@
 
 Citation count and h-index in a LaTeX CV, kept current by ORCID iD. Version 1.3, 2026-12-29.
 
+[Build a free CV line from your ORCID iD or name](https://frontierresearch.co/citation-badge?format=cv&utm_source=github&utm_medium=repository&utm_campaign=cv-citations). Choose the publication list and check the date. You can copy the line as text. For an offline project, upload the CV ZIP to Overleaf or unpack it and compile `main.tex`. The project uses `fetch=never` and needs no shell access. For a manual setup, use the plain text address below.
+
 ```latex
 \usepackage{hyperref}
 \usepackage[orcid=0000-0003-2925-5413]{cvcitations}
@@ -13,7 +15,7 @@ No Google Scholar script, no API key, no account. The figures are counted from [
 
 **If you have version 1.2 or older, please update.** Those versions had LaTeX execute the downloaded file while `-shell-escape` was on, so whoever controlled our server could have run commands on your computer. Since 1.3 the file is read as plain text, and only lines that hold a known name and a number or a date are used. Delete the old `cvcitations-<your iD>.tex`; the new file ends in `.txt`. Thanks to the CTAN team for pointing this out.
 
-## With TeX Live or MiKTeX
+## Optional automatic updates with TeX Live or MiKTeX
 
 Compile once with `-shell-escape`:
 
@@ -25,13 +27,13 @@ The package fetches one small file, `cvcitations-<your iD>.txt`, and keeps it be
 
 An iD nobody asked for before is counted within a minute or two. Until then `??` stands in the text.
 
-## On Overleaf
+## Adding a refreshable count to an existing Overleaf CV
 
-Overleaf does not let a document fetch external URLs during compilation, so add the file once:
+To update a dated copy, replace `citations.txt` with the current figures from the address in `README.txt` and recompile. For a file you can refresh in Overleaf, use this setup instead.
 
 1. Upload `cvcitations.sty` to the project.
-2. **New File**, then **From External URL**. Address: `https://frontierresearch.co/api/figure/<your iD>.txt`, file name: `citations.txt`.
-3. Load `\usepackage[orcid=<your iD>, file=citations.txt]{cvcitations}`.
+2. **New File**, then **From External URL**. Use the address in the project’s `README.txt` to keep your chosen list, or use `https://frontierresearch.co/api/figure/<your iD>.txt?list=orcid` for the ORCID list and `?list=all` for the full profile. Name the file `citations.txt`.
+3. Load `\usepackage[orcid=<your iD>, file=citations.txt, fetch=never]{cvcitations}`.
 
 Before sending your CV, open `citations.txt` and press **Refresh**.
 
