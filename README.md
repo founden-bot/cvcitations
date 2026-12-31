@@ -15,6 +15,8 @@ No Google Scholar script, no API key, no account. The figures are counted from [
 
 **If you have version 1.2 or older, please update.** Those versions had LaTeX execute the downloaded file while `-shell-escape` was on, so whoever controlled our server could have run commands on your computer. Since 1.3 the file is read as plain text, and only lines that hold a known name and a number or a date are used. Delete the old `cvcitations-<your iD>.tex`; the new file ends in `.txt`. Thanks to the CTAN team for pointing this out.
 
+**Preparing a promotion dossier?** [Work through a two-period citation comparison](docs/promotion-review.md) with a real example and a LaTeX paragraph to adapt. Check how a corrected article can change the conclusion, then [compare your own record](https://frontierresearch.co/tenure-dossier?utm_source=cvcitations&utm_medium=repository&utm_campaign=promotion-review).
+
 ## Optional automatic updates with TeX Live or MiKTeX
 
 Compile once with `-shell-escape`:
